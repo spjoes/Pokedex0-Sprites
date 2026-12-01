@@ -14,7 +14,7 @@
 //
 // Usage:
 //
-//	task css
+//	task css (or task build, which runs every step)
 package main
 
 import (
@@ -22,8 +22,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/pokedextracker/pokesprite/pkg/classname"
-	"github.com/pokedextracker/pokesprite/pkg/layout"
+	"github.com/spjoes/Pokedex0-Sprites/pkg/classname"
+	"github.com/spjoes/Pokedex0-Sprites/pkg/layout"
 )
 
 const preamble = `/* Auto-generated — do not edit manually */

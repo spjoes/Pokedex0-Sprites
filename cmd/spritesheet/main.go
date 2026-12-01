@@ -1,13 +1,9 @@
 // This script looks at the `images` directory and stitches all the images into
-// a single spritesheet, placed by the layout package (which the css and scss
-// scripts share). If there are new images copied from
-// https://github.com/msikma/pokesprite that are not in the `images` directory,
-// you should run the `rename` script first. It writes a PNG by default, or a
-// lossless WebP with `-format webp`.
+// a single spritesheet, placed by the layout package (which the css script
+// shares), and saves it as a lossless WebP with cwebp.
 package main
 
 import (
-	"flag"
 	"fmt"
 	"image"
 	"image/draw"
@@ -18,15 +14,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pokedextracker/pokesprite/pkg/layout"
+	"github.com/spjoes/Pokedex0-Sprites/pkg/layout"
 )
+
+const outputPath = "./output/pokesprite.webp"
 
 var progressLineLen = 0
 
 func main() {
-	format := flag.String("format", "png", "output format: png or webp")
-	flag.Parse()
-
 	sheet, err := layout.Pack("./images")
 	if err != nil {
 		panic(err)
@@ -44,44 +39,15 @@ func main() {
 	}
 	fmt.Println()
 
-	outputPath := getOutputPath(*format)
 	fmt.Printf("Preparing to encode %s (%dx%d)\n", outputPath, sheet.Width, sheet.Height)
-
-	switch strings.ToLower(*format) {
-	case "png":
-		err = withSpinner("Encoding PNG", func() error {
-			out, err := os.Create(outputPath)
-			if err != nil {
-				return err
-			}
-			defer out.Close()
-
-			encoder := png.Encoder{CompressionLevel: png.BestCompression}
-			return encoder.Encode(out, rgba)
-		})
-	case "webp":
-		err = encodeWebP(rgba, outputPath)
-	default:
-		err = fmt.Errorf("unsupported format %q, expected png or webp", *format)
-	}
-
-	if err != nil {
+	if err := encodeWebP(rgba); err != nil {
 		panic(err)
 	}
 }
 
-func getOutputPath(format string) string {
-	switch strings.ToLower(format) {
-	case "webp":
-		return "./output/pokesprite.webp"
-	default:
-		return "./output/pokesprite.png"
-	}
-}
-
-func encodeWebP(rgba image.Image, outputPath string) error {
+func encodeWebP(rgba image.Image) error {
 	if _, err := exec.LookPath("cwebp"); err != nil {
-		return fmt.Errorf("cwebp not found in PATH; install libwebp/cwebp to enable -format webp")
+		return fmt.Errorf("cwebp not found in PATH; install libwebp (see the README)")
 	}
 
 	// cwebp only accepts image files as input, so encode a temporary PNG first.

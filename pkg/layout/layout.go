@@ -1,6 +1,6 @@
 // Package layout decides where every image in the `images` directory sits on
-// the spritesheet. The spritesheet, css and scss scripts all use it, so the
-// sheet and the stylesheets that point into it can't disagree.
+// the spritesheet. The spritesheet and css scripts both use it, so the sheet
+// and the stylesheet that points into it can't disagree.
 package layout
 
 import (

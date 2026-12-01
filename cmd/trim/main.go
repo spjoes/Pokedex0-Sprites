@@ -6,7 +6,6 @@ import (
 	"image/draw"
 	"image/png"
 	_ "image/png"
-	"io/ioutil"
 	"os"
 )
 
@@ -15,7 +14,7 @@ func main() {
 	// the directory e.g. "999-shiny.png".
 	debugFile := os.Getenv("DEBUG_FILE")
 
-	files, err := ioutil.ReadDir("./images")
+	files, err := os.ReadDir("./images")
 	if err != nil {
 		panic(err)
 	}
