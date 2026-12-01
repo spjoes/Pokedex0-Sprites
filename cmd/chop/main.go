@@ -133,11 +133,12 @@ func atoi(s string) int {
 }
 
 // scssSelectorToFilename converts the middle part of a .pkicon.pkicon-XXX... selector
-// to a filename matching the repo convention: 001.png, 001-shiny.png, 025-legends_arceus.png, love-ball.png, etc.
+// to a filename matching the repo convention: 001.png, 001-shiny.png, 025-alolan.png, love-ball.png, etc.
+// Game-specific sprites (.game-family-*) are skipped: the sheet doesn't carry them.
 func scssSelectorToFilename(parts string) string {
 	segments := strings.Split(parts, ".")
 	var id string
-	var form, gameFamily string
+	var form string
 	var shiny bool
 	for _, s := range segments {
 		switch {
@@ -146,7 +147,7 @@ func scssSelectorToFilename(parts string) string {
 		case strings.HasPrefix(s, "form-"):
 			form = strings.TrimPrefix(s, "form-")
 		case strings.HasPrefix(s, "game-family-"):
-			gameFamily = strings.TrimPrefix(s, "game-family-")
+			return ""
 		case strings.HasPrefix(s, "pkicon-"):
 			// shouldn't appear in this segment string
 		default:
@@ -163,9 +164,6 @@ func scssSelectorToFilename(parts string) string {
 	name := id
 	if shiny {
 		name += "-shiny"
-	}
-	if gameFamily != "" {
-		name += "-" + gameFamily
 	}
 	if form != "" {
 		name += "-" + form

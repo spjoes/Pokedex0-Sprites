@@ -63,7 +63,7 @@ func main() {
 }
 
 // lineRE matches lines like:
-// .pkicon.pkicon-025.form-cap.game-family-legends_arceus.color-shiny { width: 21px; height: 20px; background-position: -67px -56px; }
+// .pkicon.pkicon-025.form-alola-cap.color-shiny { width: 21px; height: 20px; background-position: -67px -56px; }
 var lineRE = regexp.MustCompile(
 	`\.pkicon\.pkicon-(\d+)` +
 		`(?:\.form-([a-z0-9_-]+))?` +

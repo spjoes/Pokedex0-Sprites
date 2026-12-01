@@ -8,7 +8,6 @@ import (
 	_ "image/png"
 	"io/ioutil"
 	"os"
-	"strings"
 )
 
 func main() {
@@ -25,11 +24,6 @@ func main() {
 		name := file.Name()
 		if debugFile != "" && name != debugFile {
 			// We have a debug file set and this file isn't it, so we skip it.
-			continue
-		}
-		if strings.Contains(name, "legends_arceus") {
-			// We intentionally want whitespace for the Legends Arceus sprites.
-			debug("%s: skipping because legends arceus sprites need whitespace", name)
 			continue
 		}
 

@@ -21,7 +21,13 @@ It currently consists of 7 scripts:
   transparency from it. This is so that we can center the sprites based on
   content (non-transparent pixels) and control the padding through CSS.
 - `spritesheet` - This takes all the images in the `images` directory and
-  stitches them together into a single image.
+  packs them into a single, roughly square image: rows of similar-height
+  sprites with a 2px transparent gap around each, so little of the sheet is
+  empty space (browsers decode the whole sheet into memory).
+- `css` - This generates `pokesprite.css`, which gives `.pkicon` the sheet's
+  size (`--sheet-w`, `--sheet-h`) and each sprite its size and place on the
+  sheet (`--w`, `--h`, `--x`, `--y`, in pixels). It only sets custom
+  properties, so the site decides how to draw and scale sprites.
 - `scss` - This uses the images in the `images` directory to generate a `.scss`
   file that lists classes with the correct positions so the spritesheet can be
   used.
@@ -39,6 +45,7 @@ task scale
 task trim
 task spritesheet
 task spritesheet:webp
+task css
 task scss
 task positions
 ```
@@ -50,6 +57,16 @@ task spritesheet:webp
 ```
 
 Note: WebP generation requires `cwebp` (from libwebp) to be available in your `PATH`.
+
+To build what [Pokedex0](https://pokedex0.com) uses, the WebP sheet and its
+CSS, run:
+
+```sh
+task website
+```
+
+Then import them into the website with
+`npm run sprites:import -- <path to this repo>/output`.
 
 There's also a `build` task that runs `trim`, `spritesheet`, `scss`, and `positions` in sequence:
 

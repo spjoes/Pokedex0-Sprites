@@ -21,6 +21,13 @@ tasks:
       - task: css
       - task: positions
 
+  website:
+    desc: Build the WebP spritesheet and CSS that the Pokedex0 website imports.
+    cmds:
+      - task: trim
+      - task: spritesheet:webp
+      - task: css
+
   rename:
     desc: Rename msikma/pokesprite icons to the names that we expect them to be in.
     cmds:
@@ -72,7 +79,7 @@ tasks:
       - go run cmd/scss/main.go
 
   css:
-    desc: Generate a plain .css file with sprite position rules (includes --w/--h custom properties for CSS-only scaling).
+    desc: "Generate pokesprite.css, with the sheet size and each sprite's size and position as CSS custom properties."
     deps: [output]
     cmds:
       - go run cmd/css/main.go
