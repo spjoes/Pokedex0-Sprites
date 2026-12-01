@@ -105,3 +105,9 @@ task setup
 
 `optipng` is used by the `spritesheet` and `spritesheet:png` tasks to optimize
 the generated PNG output.
+
+## Sprite credits
+
+The Pokemon Legends: Z-A Mega icons from
+[Pokemon Legends ZA Icon Sprites (3DS Style)](https://www.deviantart.com/ezerart/art/Pokemon-Legends-ZA-Icon-Sprites-3DS-Style-1250791936)
+by **Ezerart / Flea_Alex**.
